@@ -1,2 +1,4 @@
 /train.parquet
 /monitoring_v1.parquet
+/test_temporal.parquet
+/test_spatial.parquet

@@ -1,0 +1,5 @@
+outs:
+- md5: d1b4bf3ffaa28679a0c2ae8dc4916fdb
+  size: 852529
+  hash: md5
+  path: test_temporal.parquet

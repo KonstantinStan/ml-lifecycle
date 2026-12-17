@@ -1,0 +1,5 @@
+outs:
+- md5: 45d10fc4a468c0fd6346c733e547bfac
+  size: 522697
+  hash: md5
+  path: test_spatial.parquet
