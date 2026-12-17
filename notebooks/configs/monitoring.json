@@ -1,0 +1,13 @@
+{
+    "primary_metric": "mae",
+    "mae_warning_pct": 10,
+    "mae_critical_pct": 20,
+    "drift_threshold": 0.2,
+    "drift_numeric_method": "KS",
+    "drift_categorical_method": "total_variation",
+    "reference_data_version": "data-v1",
+    "excluded_drift_features": [
+        "time_idx",
+        "quarter_num"
+    ]
+}

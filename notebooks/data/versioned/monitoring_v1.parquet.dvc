@@ -1,0 +1,5 @@
+outs:
+- md5: 6d7ade0c02c3bfd8f591abc8dfc78dcd
+  size: 763292
+  hash: md5
+  path: monitoring_v1.parquet
