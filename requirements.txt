@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pyarrow
+geopandas
+shapely
+pyproj
+ipykernel

@@ -1,0 +1,34 @@
+{
+    "target": "prices_50_meter",
+    "base_features": [
+        "house_year_25",
+        "house_year_50",
+        "house_year_75",
+        "rooms_25",
+        "rooms_50",
+        "rooms_75",
+        "photos_25",
+        "photos_50",
+        "photos_75",
+        "floor_25",
+        "floor_50",
+        "floor_75",
+        "total_floors_25",
+        "total_floors_50",
+        "total_floors_75",
+        "homeowner",
+        "property_listings_total",
+        "renovation_cosmetic",
+        "renovation_euro",
+        "renovation_design",
+        "renovation_no"
+    ],
+    "time_features": [
+        "quarter_num",
+        "time_idx"
+    ],
+    "cian_geo_features": [
+        "city_center_distance",
+        "bus_stops"
+    ]
+}

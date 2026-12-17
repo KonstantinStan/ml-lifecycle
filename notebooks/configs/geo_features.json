@@ -1,0 +1,290 @@
+{
+    "radius_step": 500,
+    "max_radius": 4000,
+    "osm_schemas": {
+        "2024": "osm_20240101_study",
+        "2025": "osm_20250101_study"
+    },
+    "osm_features": [
+        {
+            "feature_name": "schools",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "school"
+            ]
+        },
+        {
+            "feature_name": "kindergartens",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "kindergarten"
+            ]
+        },
+        {
+            "feature_name": "universities",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "university",
+                "college"
+            ]
+        },
+        {
+            "feature_name": "grocery",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "supermarket",
+                "convenience",
+                "bakery",
+                "butcher",
+                "greengrocer"
+            ]
+        },
+        {
+            "feature_name": "supermarkets",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "supermarket"
+            ]
+        },
+        {
+            "feature_name": "shopping_centers",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "mall",
+                "department_store"
+            ]
+        },
+        {
+            "feature_name": "medical_facilities",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "hospital",
+                "clinic",
+                "doctors",
+                "dentist"
+            ]
+        },
+        {
+            "feature_name": "pharmacies",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "pharmacy"
+            ]
+        },
+        {
+            "feature_name": "catering",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "cafe",
+                "restaurant",
+                "fast_food",
+                "food_court"
+            ]
+        },
+        {
+            "feature_name": "bars",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "bar",
+                "pub",
+                "nightclub",
+                "biergarten"
+            ]
+        },
+        {
+            "feature_name": "financial_services",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "bank",
+                "atm"
+            ]
+        },
+        {
+            "feature_name": "household_services",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "hairdresser",
+                "beauty_shop",
+                "laundry"
+            ]
+        },
+        {
+            "feature_name": "sports",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "sports_centre",
+                "stadium",
+                "swimming_pool",
+                "pitch",
+                "ice_rink"
+            ]
+        },
+        {
+            "feature_name": "culture",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "cinema",
+                "theatre",
+                "museum",
+                "arts_centre",
+                "library"
+            ]
+        },
+        {
+            "feature_name": "playgrounds",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "playground"
+            ]
+        },
+        {
+            "feature_name": "parks",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "park"
+            ]
+        },
+        {
+            "feature_name": "all_pois",
+            "source_layer": "prepared_pois",
+            "aggregation": "COUNT"
+        },
+        {
+            "feature_name": "osm_bus_stops",
+            "source_layer": "prepared_transport",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "bus_stop"
+            ]
+        },
+        {
+            "feature_name": "tram_stops",
+            "source_layer": "prepared_transport",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "tram_stop"
+            ]
+        },
+        {
+            "feature_name": "railway_stations",
+            "source_layer": "prepared_transport",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "railway_station",
+                "railway_halt"
+            ]
+        },
+        {
+            "feature_name": "parking",
+            "source_layer": "prepared_traffic",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "parking",
+                "parking_multistorey",
+                "parking_underground"
+            ]
+        },
+        {
+            "feature_name": "fuel_stations",
+            "source_layer": "prepared_traffic",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "fuel"
+            ]
+        },
+        {
+            "feature_name": "pedestrian_crossings",
+            "source_layer": "prepared_traffic",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "crossing"
+            ]
+        },
+        {
+            "feature_name": "traffic_signals",
+            "source_layer": "prepared_traffic",
+            "aggregation": "COUNT",
+            "filter_column": "fclass",
+            "filter_values": [
+                "traffic_signals"
+            ]
+        },
+        {
+            "feature_name": "religious_facilities",
+            "source_layer": "prepared_pofw",
+            "aggregation": "COUNT"
+        },
+        {
+            "feature_name": "buildings",
+            "source_layer": "prepared_buildings",
+            "aggregation": "COUNT"
+        },
+        {
+            "feature_name": "apartments",
+            "source_layer": "prepared_buildings",
+            "aggregation": "COUNT",
+            "filter_column": "type",
+            "filter_values": [
+                "apartments"
+            ]
+        },
+        {
+            "feature_name": "private_houses",
+            "source_layer": "prepared_buildings",
+            "aggregation": "COUNT",
+            "filter_column": "type",
+            "filter_values": [
+                "house",
+                "detached",
+                "semidetached_house",
+                "terrace"
+            ]
+        }
+    ],
+    "static_features": [
+        {
+            "feature_name": "population",
+            "source_table": "demography.ghs_pop_2021",
+            "aggregation": "SUM",
+            "value_column": "population"
+        }
+    ]
+}

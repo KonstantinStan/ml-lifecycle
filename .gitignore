@@ -1,0 +1,39 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Пароли и настройки подключения
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Промежуточный кэш геопризнаков
+geo_cache/
+
+# MLflow и CatBoost
+mlruns/
+mlartifacts/
+mlflow.db
+catboost_info/
+
+# Резервные копии базы данных
+*.backup
+*.dump
+
+# IDE
+.vscode/
+.idea/
+
+# Подготовленные выборки для имитации поступления данных
+notebooks/data/ml/
+
+# Промежуточный кэш геопризнаков
+geo_cache/
