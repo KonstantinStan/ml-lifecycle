@@ -36,4 +36,4 @@ catboost_info/
 notebooks/data/ml/
 
 # Промежуточный кэш геопризнаков
-geo_cache/
+geo_cache/pipeline_runs/
