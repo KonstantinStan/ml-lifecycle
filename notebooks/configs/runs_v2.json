@@ -1,0 +1,24 @@
+{
+    "baseline": {
+        "run_id": "c545b1b5fc23455db17391fdfb0db000",
+        "baseline_value": 113797.12495446499
+    },
+    "catboost_a": {
+        "run_id": "f41cec08984f4296a5e23e896746d3c7",
+        "model_uri": "models:/m-32f7f9f2aa244a2a9bd7f10d6300ae45",
+        "registered_name": "real_estate_catboost_a",
+        "registered_version": "2"
+    },
+    "catboost_b": {
+        "run_id": "9e011c18200a41828df3b1fc2604c973",
+        "model_uri": "models:/m-b4cbd55a6fdf46a2a968dbc103af5676",
+        "registered_name": "real_estate_catboost_b",
+        "registered_version": "2"
+    },
+    "catboost_c": {
+        "run_id": "abc5adb7c65a4d199665698495c60893",
+        "model_uri": "models:/m-0feb53772afe42bba7de4365c39c3ca7",
+        "registered_name": "real_estate_catboost_c",
+        "registered_version": "2"
+    }
+}

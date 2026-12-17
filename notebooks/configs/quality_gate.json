@@ -1,0 +1,11 @@
+{
+    "primary_metric": "mae",
+    "candidate": "catboost_c_v2",
+    "reference": "catboost_c_v1",
+    "baseline": "baseline_v2",
+    "max_mae_growth_vs_v1_pct": 0.0,
+    "min_mae_improvement_vs_baseline_pct": 20.0,
+    "max_mape_pct": 15.0,
+    "evaluation_dataset": "test_temporal",
+    "spatial_test_required_for_release": false
+}
