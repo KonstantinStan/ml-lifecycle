@@ -10,3 +10,7 @@ geopandas
 shapely
 pyproj
 ipykernel
+catboost
+scikit-learn
+mlflow
+dvc
