@@ -1,0 +1,23 @@
+{
+    "model": "catboost_c",
+    "lifecycle_version": "v2",
+    "registered_name": "real_estate_catboost_c",
+    "registered_version": "2",
+    "model_run_id": "abc5adb7c65a4d199665698495c60893",
+    "evaluation_run_id": "3e736c30691049caa554b7eff69904f6",
+    "evaluation_data_version": "evaluation-v1",
+    "quality_gate": {
+        "passed": true,
+        "status": "PASS",
+        "mae_growth_vs_v1_pct": -8.925394643658958,
+        "mae_improvement_vs_baseline_pct": 55.66982965926077,
+        "mape_pct": 8.760011916285363,
+        "checks": {
+            "mae_vs_v1": true,
+            "mae_vs_baseline": true,
+            "mape_threshold": true
+        }
+    },
+    "approved_for_release": true,
+    "deployed": false
+}

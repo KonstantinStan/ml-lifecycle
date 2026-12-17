@@ -37,3 +37,5 @@ notebooks/data/ml/
 
 # Промежуточный кэш геопризнаков
 geo_cache/pipeline_runs/
+
+/pipeline_runs/
