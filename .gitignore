@@ -39,3 +39,5 @@ notebooks/data/ml/
 geo_cache/pipeline_runs/
 
 /pipeline_runs/
+
+.pytest_cache/

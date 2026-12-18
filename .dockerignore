@@ -1,0 +1,15 @@
+*
+
+!Dockerfile
+!requirements-service.txt
+
+!service/
+!service/__init__.py
+!service/app.py
+!service/switch_model.py
+
+!notebooks/
+!notebooks/src/
+!notebooks/src/train.py
+!notebooks/configs/
+!notebooks/configs/models.json
