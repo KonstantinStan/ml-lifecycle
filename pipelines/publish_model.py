@@ -35,7 +35,7 @@ def require(condition, message):
 
 def main():
 
-    # 1. Проверка манифестов
+    # Проверка манифестов
 
     training_path = RUN_DIR / "training_manifest.json"
     evaluation_path = RUN_DIR / "evaluation_manifest.json"
@@ -114,7 +114,7 @@ def main():
 
     print("RELEASE CHECK: OK", flush=True)
 
-    # 2. Подключение к MLflow
+    # Подключение к MLflow
 
     tracking_uri = os.environ["MLFLOW_TRACKING_URI"]
 
@@ -125,7 +125,7 @@ def main():
 
     client = mlflow.MlflowClient()
 
-    # 3. Проверка существующих версий
+    # Проверка существующих версий
 
     versions = client.search_model_versions(
         f"name='{REGISTERED_NAME}'"
@@ -166,7 +166,7 @@ def main():
         "Registered model is not ready"
     )
 
-    # 4. Определение версии для отката
+    # Определение версии для отката
 
     model = client.get_registered_model(
         REGISTERED_NAME
@@ -204,7 +204,7 @@ def main():
         "Rollback version equals candidate version"
     )
 
-    # 5. Добавление метаданных релиза
+    # Добавление метаданных релиза
 
     tags = {
         "release_status": "approved",
@@ -225,7 +225,7 @@ def main():
             str(value)
         )
 
-    # 6. Назначение алиасов
+    # Назначение алиасов
 
     client.set_registered_model_alias(
         REGISTERED_NAME,
@@ -249,7 +249,7 @@ def main():
         "Champion assignment failed"
     )
 
-    # 7. Логирование релиза
+    # Логирование релиза
 
     with mlflow.start_run(
         run_name="publish_model_v2"
@@ -292,7 +292,7 @@ def main():
             "release_manifest.json"
         )
 
-    # 8. Сохранение результата
+    # Сохранение результата
 
     output_path = RUN_DIR / "release_manifest.json"
 

@@ -30,10 +30,10 @@ RUN_DIR = (
 
 REFERENCE_URI = "models:/real_estate_catboost_c/1"
 
-
+# оценка качества модели
 def main():
 
-    # 1. Проверка предыдущих этапов
+    # Проверка предыдущих этапов
 
     dataset_path = RUN_DIR / "dataset_manifest.json"
     training_path = RUN_DIR / "training_manifest.json"
@@ -71,7 +71,7 @@ def main():
     model_config = config["models"]["catboost_c"]
     target = config["target"]
 
-    # 3. Загрузка и проверка датасетов
+    # Загрузка и проверка датасетов
 
     datasets = {}
 
@@ -125,7 +125,7 @@ def main():
 
     print("Baseline:", baseline, flush=True)
 
-    # 4. Подключение к MLflow
+    # Подключение к MLflow
 
     tracking_uri = os.environ["MLFLOW_TRACKING_URI"]
 
@@ -134,7 +134,7 @@ def main():
 
     mlflow.set_experiment("real_estate_geo_ml")
 
-    # 5. Загрузка моделей
+    # Загрузка моделей
 
     candidate_uri = training_manifest["model_uri"]
 
@@ -150,7 +150,7 @@ def main():
         candidate_uri
     )
 
-    # 6. Оценка качества
+    # Оценка качества
 
     results = {}
     predictions_all = []
@@ -234,7 +234,7 @@ def main():
 
                 predictions_all.append(prediction_df)
 
-        # 7. Сохранение предсказаний
+        # Сохранение предсказаний
 
         predictions_df = pd.concat(
             predictions_all,
@@ -265,7 +265,7 @@ def main():
             "results": results
         }
 
-    # 8. Передача результатов в Quality Gate
+    # Передача результатов в Quality Gate
 
     output_path = RUN_DIR / "evaluation_manifest.json"
 

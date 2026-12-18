@@ -47,7 +47,7 @@ def sha256(path):
 
 def main():
 
-    # 1. Проверка предыдущего этапа
+    # Проверка предыдущего этапа
 
     manifest_path = RUN_DIR / "dataset_manifest.json"
 
@@ -59,7 +59,7 @@ def main():
     assert manifest["run_id"] == RUN_ID
     assert manifest["data_version"] == "v2"
 
-    # 2. Загрузка конфигурации модели
+    # Загрузка конфигурации модели
 
     config_path = CONFIG_DIR / "models.json"
 
@@ -86,7 +86,7 @@ def main():
         "allow_writing_files": False
     }
 
-    # 3. Загрузка обучающей выборки
+    # Загрузка обучающей выборки
 
     train_files = list(
         RUN_DIR.rglob("train_v2.parquet")
@@ -118,7 +118,7 @@ def main():
     print("Признаков:", len(model_config["features"]), flush=True)
     print("DATA CHECK: OK", flush=True)
 
-    # 4. Подключение к MLflow
+    # Подключение к MLflow
 
     tracking_uri = os.environ["MLFLOW_TRACKING_URI"]
 
@@ -141,7 +141,7 @@ def main():
         ).strip()
     )
 
-    # 5. Обучение и логирование
+    # Обучение и логирование
 
     with mlflow.start_run(
         run_name="catboost_c_v2_airflow"
@@ -196,7 +196,7 @@ def main():
         for key, value in metrics.items():
             print(f"{key}: {value:.4f}", flush=True)
 
-        # 6. Сохранение артефактов
+        # Сохранение артефактов
 
         mlflow.log_dict(
             model_config,
@@ -268,7 +268,7 @@ def main():
             "metrics": metrics
         }
 
-    # 7. Передача результатов следующему этапу
+    # Передача результатов следующему этапу
 
     output_path = RUN_DIR / "training_manifest.json"
 

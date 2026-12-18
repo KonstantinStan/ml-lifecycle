@@ -29,7 +29,6 @@ RUN_DIR = PROJECT_DIR / "pipeline_runs" / run_key
 
 RUN_DIR.mkdir(parents=True, exist_ok=True)
 
-
 def get_engine():
 
     config = dotenv_values(

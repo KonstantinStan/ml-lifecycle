@@ -26,10 +26,9 @@ from src.geo_features import (
 
 CONFIG_PATH = NB_DIR / "configs" / "geo_features.json"
 
-# Отдельный кэш для каждого запуска DAG
 CACHE_DIR = RUN_DIR / "geo_cache"
 
-
+#сохранение таблицы в каталог запуска DAG
 def save_parquet(data, filename):
 
     path = RUN_DIR / filename
@@ -83,7 +82,7 @@ def validate_cell_features(
 
     print("Проверка признаков: OK", flush=True)
 
-
+# расчет геопризнаков
 def main():
 
     start = perf_counter()
@@ -112,9 +111,6 @@ def main():
 
     try:
 
-        # ==========================================
-        # 1. Соответствие расчётных точек и ячеек
-        # ==========================================
 
         cell_mapping = pd.read_sql(
             text("""
@@ -156,9 +152,6 @@ def main():
             flush=True
         )
 
-        # ==========================================
-        # 2. Геопризнаки OSM
-        # ==========================================
 
         for year in [2024, 2025]:
 
@@ -191,10 +184,6 @@ def main():
                 f"cell_features_osm_{year}.parquet"
             )
 
-        # ==========================================
-        # 3. Население
-        # ==========================================
-
         print("\n" + "=" * 70)
         print("РАСЧЁТ НАСЕЛЕНИЯ", flush=True)
 
@@ -224,10 +213,6 @@ def main():
             "cell_features_population.parquet"
         )
 
-        # ==========================================
-        # 4. DEGURBA
-        # ==========================================
-
         print("\n" + "=" * 70)
         print("РАСЧЁТ DEGURBA", flush=True)
 
@@ -255,10 +240,6 @@ def main():
     finally:
 
         engine.dispose()
-
-    # ==============================================
-    # 5. Результат выполнения задачи
-    # ==============================================
 
     elapsed = perf_counter() - start
 

@@ -21,31 +21,30 @@ CONFIG_DIR = NB_DIR / "configs"
 
 VERSIONED_DIR = NB_DIR / "data" / "versioned"
 
-
+#загрузка содержимого JSON-файла
 def read_json(path):
 
     return json.loads(
         path.read_text(encoding="utf-8")
     )
 
-
+# вычисление SHA 256 файла для проверки его целостности
 def sha256(path):
 
     return hashlib.sha256(
         path.read_bytes()
     ).hexdigest()
 
-
+#сравнение сформированной выборки с версией из DVC
 def compare_with_versioned(data, filename):
 
     path = VERSIONED_DIR / filename
 
     reference = pd.read_parquet(path)
 
-    # Проверяем состав столбцов
     assert set(data.columns) == set(reference.columns)
 
-    # Приводим к одинаковому порядку
+    
     actual = (
         data[reference.columns]
         .sort_values("cluster_id")
@@ -58,7 +57,6 @@ def compare_with_versioned(data, filename):
         .reset_index(drop=True)
     )
 
-    # Идентификаторы должны совпасть точно
     pd.testing.assert_frame_equal(
         actual[["cluster_id", "cell_id"]],
         reference[["cluster_id", "cell_id"]],
@@ -66,7 +64,6 @@ def compare_with_versioned(data, filename):
         check_exact=True
     )
 
-    # Допускаем минимальные различия float
     pd.testing.assert_frame_equal(
         actual,
         reference,
@@ -88,16 +85,14 @@ def compare_with_versioned(data, filename):
         "status": "MATCH"
     }
 
-
+# формирует ML-датасет из данных ЦИАН и рассчитанных геопризнаков
 def main():
 
     manifest_path = RUN_DIR / "dataset_manifest.json"
 
     manifest_path.unlink(missing_ok=True)
 
-    # ==============================================
     # 1. Конфигурация
-    # ==============================================
 
     feature_config = read_json(
         CONFIG_DIR / "features.json"
@@ -136,10 +131,6 @@ def main():
         for c in MODEL_C_FEATURES
     )
 
-    # ==============================================
-    # 2. Результаты предыдущей задачи
-    # ==============================================
-
     geo_manifest = read_json(
         RUN_DIR / "geo_features_manifest.json"
     )
@@ -161,10 +152,6 @@ def main():
         assert len(data.columns) == info["columns"]
 
         return data
-
-    # ==============================================
-    # 3. Загрузка наблюдений из PostGIS
-    # ==============================================
 
     engine = get_engine()
 
@@ -198,10 +185,6 @@ def main():
     assert df["cell_id"].nunique() == 1164
 
     print("Наблюдений:", len(df))
-
-    # ==============================================
-    # 4. Препроцессинг
-    # ==============================================
 
     renovation_lists = df[
         "renovation_type"
@@ -252,10 +235,6 @@ def main():
 
     print("Базовый датасет:", df_base.shape)
 
-    # ==============================================
-    # 5. Загрузка геопризнаков Airflow
-    # ==============================================
-
     osm_2024 = load_geo("osm_2024")
     osm_2025 = load_geo("osm_2025")
 
@@ -270,10 +249,6 @@ def main():
         [osm_2024, osm_2025],
         ignore_index=True
     )
-
-    # ==============================================
-    # 6. Объединение признаков
-    # ==============================================
 
     df_full = (
         df_base
@@ -345,10 +320,6 @@ def main():
     print("Полный датасет:", df_full.shape)
     print("Признаков модели C:", len(MODEL_C_FEATURES))
 
-    # ==============================================
-    # 7. Разбиение на выборки
-    # ==============================================
-
     train_city_mask = df_full[
         "city_name"
     ].isin(TRAIN_CITIES)
@@ -386,10 +357,6 @@ def main():
             & time_idx.between(6, 7)
         ].copy()
     }
-
-    # ==============================================
-    # 8. Проверки выборок
-    # ==============================================
 
     expected_counts = {
         "train_v1": 1768,
@@ -440,10 +407,6 @@ def main():
 
     assert train_ids == v1_ids | monitoring_ids
 
-    # ==============================================
-    # 9. Сравнение с версионированными данными
-    # ==============================================
-
     references = {
         "train_v2": "train.parquet",
         "test_temporal": "test_temporal.parquet",
@@ -458,10 +421,6 @@ def main():
             datasets[name],
             filename
         )
-
-    # ==============================================
-    # 10. Сохранение результатов
-    # ==============================================
 
     outputs = {}
 

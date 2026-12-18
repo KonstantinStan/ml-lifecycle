@@ -38,7 +38,7 @@ def main():
 
     args = parser.parse_args()
 
-    # 1. Проверка предыдущего этапа
+    # Проверка предыдущего этапа
 
     evaluation_path = RUN_DIR / "evaluation_manifest.json"
     training_path = RUN_DIR / "training_manifest.json"
@@ -54,7 +54,7 @@ def main():
         evaluation["training_manifest_sha256"]
     )
 
-    # 2. Загрузка критериев качества
+    # Загрузка критериев качества
 
     config_path = CONFIG_DIR / "quality_gate.json"
 
@@ -119,7 +119,7 @@ def main():
 
     print("Итог:", status)
 
-    # 4. Логирование в MLflow
+    # Логирование в MLflow
 
     tracking_uri = os.environ["MLFLOW_TRACKING_URI"]
 
@@ -175,7 +175,7 @@ def main():
             "quality_gate_result.json"
         )
 
-    # 5. Сохранение решения
+    # Сохранение решения
 
     output_path = RUN_DIR / "quality_gate_manifest.json"
 
@@ -192,7 +192,7 @@ def main():
 
     temporary.replace(output_path)
 
-    # 6. Блокировка дальнейшего выполнения
+    # Блокировка дальнейшего выполнения
 
     if not passed or mode != "normal":
 
