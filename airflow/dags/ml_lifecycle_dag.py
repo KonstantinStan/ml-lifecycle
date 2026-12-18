@@ -138,3 +138,86 @@ with DAG(
     )
 
     calculate_geo_features >> build_dataset
+
+    train_model = BashOperator(
+
+        task_id="train_model",
+
+        bash_command=(
+            'set -e; '
+            '"$ML_PYTHON" '
+            '"$PROJECT_DIR/pipelines/train_model.py"'
+        ),
+
+        env=TASK_ENV,
+        append_env=True,
+        skip_on_exit_code=None,
+
+        execution_timeout=timedelta(minutes=15)
+    )
+
+    evaluate_model = BashOperator(
+
+        task_id="evaluate_model",
+
+        bash_command=(
+            'set -e; '
+            '"$ML_PYTHON" '
+            '"$PROJECT_DIR/pipelines/evaluate_model.py"'
+        ),
+
+        env=TASK_ENV,
+        append_env=True,
+        skip_on_exit_code=None,
+
+        execution_timeout=timedelta(minutes=15)
+    )
+
+    quality_gate = BashOperator(
+
+        task_id="quality_gate",
+
+        bash_command=(
+            'set -e; '
+            '"$ML_PYTHON" '
+            '"$PROJECT_DIR/pipelines/quality_gate.py" '
+            "{% if dag_run.conf.get('negative_test', false) == true %}"
+            "--negative-test"
+            "{% endif %}"
+        ),
+
+        env=TASK_ENV,
+        append_env=True,
+        skip_on_exit_code=None,
+
+        retries=0,
+
+        execution_timeout=timedelta(minutes=5)
+    )
+
+    publish_model = BashOperator(
+
+        task_id="publish_model",
+
+        bash_command=(
+            'set -e; '
+            '"$ML_PYTHON" '
+            '"$PROJECT_DIR/pipelines/publish_model.py"'
+        ),
+
+        env=TASK_ENV,
+        append_env=True,
+        skip_on_exit_code=None,
+
+        trigger_rule="all_success",
+
+        execution_timeout=timedelta(minutes=10)
+    )
+
+    (
+        build_dataset
+        >> train_model
+        >> evaluate_model
+        >> quality_gate
+        >> publish_model
+    )
